@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculateur de score simple</title>
+  <style>
+    :root{ --bg:#f7f9fc; --card:#fff; --accent:#2563eb; --muted:#6b7280; }
+    body{
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      padding:24px; color:#0f172a;
+    }
+    .container{ max-width:600px; margin:0 auto; }
+    .card{ background:var(--card); padding:16px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); }
+    .grid{ display:grid; gap:12px; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); }
+    label{ display:block; margin-bottom:6px; }
+    input{ width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; }
+    button{ padding:8px 12px; background:var(--accent); color:white; border:none; border-radius:6px; cursor:pointer; }
+    button.ghost{ background:transparent; border:1px solid #2563eb22; color:var(--accent); }
+    .result{ margin-top:12px; font-weight:bold; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Calculateur de score</h1>
+  <p>Barème : Non = 0 · Rarement = 1 · Occasionnellement = 2 · Souvent = 3 · Toujours = 4</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label>Non</label><input id="count-non" type="number" min="0" value="0"></div>
+      <div><label>Rarement</label><input id="count-rarement" type="number" min="0" value="0"></div>
+      <div><label>Occasionnellement</label><input id="count-occasion" type="number" min="0" value="0"></div>
+      <div><label>Souvent</label><input id="count-souvent" type="number" min="0" value="0"></div>
+      <div><label>Toujours</label><input id="count-toujours" type="number" min="0" value="0"></div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <button id="compute">Calculer</button>
+      <button id="reset" class="ghost">Réinitialiser</button>
+    </div>
+
+    <div id="result" class="result" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+document.getElementById("compute").onclick = function(){
+  const values = [
+    parseInt(document.getElementById("count-non").value)||0,
+    parseInt(document.getElementById("count-rarement").value)||0,
+    parseInt(document.getElementById("count-occasion").value)||0,
+    parseInt(document.getElementById("count-souvent").value)||0,
+    parseInt(document.getElementById("count-toujours").value)||0
+  ];
+  const points = [0,1,2,3,4];
+
+  let total = 0, totalAnswers = 0;
+  for(let i=0;i<values.length;i++){
+    total += values[i]*points[i];
+    totalAnswers += values[i];
+  }
+  const max = totalAnswers * 4;
+
+  const r = document.getElementById("result");
+  r.style.display = "block";
+  r.textContent = "Score total : " + total + " / " + max;
+};
+
+document.getElementById("reset").onclick = function(){
+  ["count-non","count-rarement","count-occasion","count-souvent","count-toujours"]
+    .forEach(id => document.getElementById(id).value = 0);
+  document.getElementById("result").style.display = "none";
+};
+</script>
+
+</body>
+</html>
